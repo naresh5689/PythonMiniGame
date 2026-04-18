@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Guessing Game</title>
+ {%include 'gameapp/common/css.html'%}
+<style>
+body {
+   
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+   
+    height: 100vh;
+}
+
+.container {
+    margin-top: 50px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #2c5364;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #203a43;
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.attempts {
+    margin-top: 10px;
+    color: #555;
+}
+</style>
+
+</head>
+<body>
+{%include "gameapp/common/user_header.html"%}
+<div class="container">
+    <h1>🎯 Guess the Number</h1>
+    <p>Enter number between 1 to 3</p>
+
+    <input type="number" id="guess" placeholder="Enter number">
+    <br>
+    <button onclick="submitGuess()">Submit</button>
+
+    <div id="message"></div>
+    <div class="attempts" id="attempts"></div>
+</div>
+
+<script>
+function getCSRFToken() {
+    let cookieValue = null;
+    let cookies = document.cookie.split(';');
+
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.startsWith('csrftoken=')) {
+            cookieValue = cookie.substring('csrftoken='.length);
+            break;
+        }
+    }
+    return cookieValue;
+}
+
+function submitGuess() {
+    let guess = document.getElementById("guess").value;
+
+    fetch("/guess/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCSRFToken()
+        },
+        body: "guess=" + guess
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("message").innerHTML = data.message;
+        document.getElementById("attempts").innerHTML = "Attempts: " + data.attempts;
+    });
+}
+</script>
+
+{%include 'gameapp/common/footer.html'%}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>

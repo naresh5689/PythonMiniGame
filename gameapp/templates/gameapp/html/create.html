@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>create</title>
+ {%include 'gameapp/common/css.html'%}
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+}
+
+/* main container */
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+h1{ color:#2a4fa3; }
+p{ font-size:16px; }
+
+/* feedback form */
+form{
+    margin-top:25px;
+    text-align:left;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+textarea{ resize:none; height:100px; }
+
+button{
+    padding:12px 25px;
+    border:none;
+   background:#eb441f;
+    color:#fff;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{ background:#1d3877; }
+
+/* image grid */
+.img-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:30px;
+}
+
+.card{
+    width:150px;
+    background:#f4f7ff;
+    padding:10px;
+    border-radius:12px;
+    perspective:1000px;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+    transition:transform .4s, box-shadow .4s, filter .4s;
+}
+
+/* hover tilt */
+.card:hover img{
+    transform: rotateY(12deg) rotateX(6deg) scale(1.08);
+    box-shadow:0 18px 30px rgba(0,0,0,0.35);
+}
+
+/* click glow */
+.active{
+    transform:scale(1.18) !important;
+    filter:drop-shadow(0 0 15px #2a4fa3);
+}
+
+.card p{
+    margin-top:6px;
+    font-weight:bold;
+}
+
+/* back button */
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 28px;
+    background:#eb441f;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.btn:hover{ background:#1d3877; }
+
+.col-form-label
+      {
+        font-size: 18px;
+        float: left;
+        font-family:Crimson Text;
+      }
+      
+      .form-control
+      {
+        border: 1px solid black;
+        font-family:Crimson Text;
+      }
+      
+      .divstyle
+      {
+        width: 90%; margin-left: auto;margin-right: auto;margin-top: 10px;
+        border: 1px solid black;
+        border-radius: 10px;
+      }
+
+</style>
+</head>
+
+<body>
+{%include "gameapp/common/header.html"%}
+<div class="container">
+    <div class="divstyle">
+  
+
+
+
+   {% if messages %}
+
+  {% for m in messages %}
+
+  <div class="alert alert-info alert-dismissible fade show" role="alert">
+    <strong>{{m}}</strong> 
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  {%endfor%}
+
+  {%endif%} 
+
+  
+<h2 style="text-align: center; margin-top: 20px; font-family: Crimson Text;color: black">Create Account</h2>
+ 
+<form  method="post" action="/createAccount/" style="margin-left: 10%; margin-right: 10%">
+{% csrf_token %}
+
+    <div class="mb-3 row" style="margin-top: 10px" >
+    <label for="id" class="col-sm-2 col-form-label mt-3" >UserId</label>
+    <div class="col-sm-10 mt-3">
+      <input type="text" class="form-control" name="userId" required="required" placeholder="Enter Your User Id " >
+    </div>
+  </div>
+
+  <div class="mb-3 row" style="margin-top: 10px" >
+    <label for="password" class="col-sm-2 col-form-label mt-3" >Password</label>
+    <div class="col-sm-10 mt-3">
+      <input type="password" class="form-control" name="password" required="required" placeholder="Enter Your Password " >
+    </div>
+  </div>
+
+  <div class="mb-3 row" style="margin-top: 10px" >
+    <label for="name" class="col-sm-2 col-form-label mt-3" >Name</label>
+    <div class="col-sm-10 mt-3">
+      <input type="text" class="form-control" name="name" required="required" placeholder="Enter Your Full Name " >
+    </div>
+  </div>
+  
+  <div class="mb-3 row">
+    <label class="col-sm-2 col-form-label">Gender</label>
+    <div class="col-sm-10 mt-2">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Male" required>
+            <label class="form-check-label">Male</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Female">
+            <label class="form-check-label">Female</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" value="Other">
+            <label class="form-check-label">Other</label>
+        </div>
+    </div>
+</div>
+
+
+  
+  <div class="mb-3 row">
+    <label for="address" class="col-sm-2 col-form-label" >Address</label>
+    <div class="col-sm-10">
+      <textarea  cols="10" rows="2" class="form-control" name="address"  required="required" placeholder="Enter Your Address"></textarea>
+    </div>
+  </div>
+  
+<div class="text-center ">
+  <button  type="submit" class="btn btn-danger mb-3">Submit</button>
+  </div>
+  
+</form>
+</div>
+
+    <!-- Interactive Images -->
+    <div class="img-grid">
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055690.png" class="choice">
+            <p>Rock</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="choice">
+            <p>Paper</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055672.png" class="choice">
+            <p>Scissors</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" class="choice">
+            <p>Computer Player</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="choice">
+            <p>Single Player</p>
+        </div>
+
+    </div>
+
+    
+</div>
+
+<script>
+const imgs=document.querySelectorAll(".choice");
+imgs.forEach(img=>{
+    img.addEventListener("click",()=>{
+        img.classList.toggle("active");
+    });
+});
+</script>
+
+{%include 'gameapp/common/footer.html'%}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+</body>
+</html>
